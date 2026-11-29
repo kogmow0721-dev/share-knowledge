@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 16：三個月的 LINE 對話，變成一張需求變更清單｜知識共享</title>
+<meta name="description" content="接案報價含三次修改，客人改了十幾次還說「不是含修改嗎」？把 LINE 對話匯出成文字檔，請 Claude Code 照你的規則算出改了幾次、超出幾次、追加多少，對照稿件找出爭議的證據，產出修改紀錄 Excel 和一則可以直接傳的訊息，再做成技能包。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣問";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button,.copy{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.prompt button{position:absolute;top:10px;right:10px}
+.prompt button:hover,.copy:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.shot.mock figcaption::before{content:"示意畫面";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#e4572e;color:#fff;font-size:12px;font-weight:700}
+.lesson ol.steps{counter-reset:s;list-style:none;padding-left:0}
+.lesson ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.lesson ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1a1205;background:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl code{font-size:14px}
+.scroll{overflow-x:auto}
+.bad{color:#d7263d;font-weight:700}.good{color:#1d8a4e;font-weight:700}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 16</span>
+<h1>三個月的 LINE 對話，變成一張需求變更清單</h1>
+<p class="lead">接案的平面設計師小魚（虛構）幫老街麵館做新菜單，報價寫「含三次修改，第四次起每次 NT$500」。三個月來老闆娘陳姐在 LINE 上改了十幾次，結案請款時她說：「不是含修改嗎？」還說英文版不是她要的。小魚只能把五百多則對話從頭滑到尾。這一課請 Claude Code 讀對話紀錄和稿件，照你的規則算出改了幾次，產出一張修改紀錄、一個金額和一則可以直接傳的訊息。不會的，就問 Claude。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zOsXJ05HhVo?list=PLaAuH9dstA6Q" title="Day 16｜三個月的 LINE 對話，變成一張需求變更清單" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=zOsXJ05HhVo&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude 付費方案（用 Claude Code，<a href="day04.html">Day 4</a>）、匯出的 LINE 聊天紀錄（文字檔）、報價單、每一版的稿件。</span></div>
+  <div><b>做出來的東西</b><span>修改紀錄 Excel（日期、原話、改了什麼、第幾次、交稿版本、費用）、一句結論、一則客氣的 LINE 訊息草稿、一個可以重複用的技能包。</span></div>
+  <div><b>個資</b><span>對話裡有客人的名字、電話。這些檔案只放在自己的電腦上，訊息存成檔案、不會自動傳出去。</span></div>
+</div>
+
+<h2>A｜把對話拿出來</h2>
+<ol class="steps">
+  <li>LINE 的聊天室 → 右上角選單 → <b>設定</b> → <b>傳送聊天紀錄</b>，存成文字檔（手機和電腦版都有，選單位置可能隨版本不同）。檔案裡一則訊息一列：日期、時間、誰說的、說了什麼。</li>
+  <li>照片和貼圖不會一起匯出，文字檔只寫「[照片]」。所以把每一版的稿件另外存在同一個資料夾，例如 <code>稿件/</code>。</li>
+  <li>報價單也放進去。</li>
+</ol>
+
+<h2>B｜先看一個月</h2>
+<p>打開電腦版 Claude 的 <b>Code</b> 分頁，選這個資料夾。權限模式可以選 <b>自動</b>：它只讀檔案、寫報表，由它自己判斷，看到不安全的事才停下來問。先只做一小塊（<a href="day08.html">Day 8</a>）：</p>
+<div class="prompt pre">資料夾裡是我跟客人陳姐（老街麵館）三個月的 LINE 對話（文字檔）、報價單，還有「稿件」資料夾裡我每次交的菜單稿。
+報價寫含三次修改，第四次起每次 NT$500。現在陳姐說「不是含修改嗎」，還說英文版不是她要的。
+先只看 8 月的對話：列出陳姐每一次要我改的地方，寫日期和她的原話。先不要算錢。<button>複製</button></div>
+<figure class="shot"><img src="files/day16/month.webp" width="1400" height="846" loading="lazy" alt="8 月列出五項"><figcaption>實際畫面（2026 年 11 月 26 日，付費帳號、Sonnet 5.5、自動模式）：一句要求列一列，它主動提醒「不代表修改次數是 5 次」。</figcaption></figure>
+
+<h2>C｜補上你的規則</h2>
+<p>同一天說的兩件事算一次還是兩次？這是你跟客人之間的規矩，只有你知道。說清楚，它就照你的規則算：</p>
+<div class="prompt pre">我的算法：
+- 同一天連著說的幾件事，算一次修改。
+- 漲價、改價錢不算（那是店的決定，不是設計修改）。
+- 我自己打錯、我自己主動提的調整，不算。
+- 問句也算，例如「字好像可以再大一點？」，只要我後來照改了就算。
+照這個規則把三個月全部列出來。<button>複製</button></div>
+<p>這次它把對話和 14 張稿件都讀了，第一句先警告：稿件上的牛肉麵從 150 漲到 180，但對話裡陳姐只說「大碗都漲 10 元」，找不到 180 的訊息，菜單送印前要先確認。（這是做示範資料時不小心留下的錯，它對照稿件抓到了。）</p>
+<figure class="shot"><img src="files/day16/warn.webp" width="1400" height="846" loading="lazy" alt="先確認牛肉麵價格"><figcaption>它讀了 14 張稿件，先提醒價格對不上。</figcaption></figure>
+<p>照規則算一共 <b>11 次</b>，每一次都有日期、原話，還對到照改的是第幾版稿件。漲價、電話打錯、自己主動改的排版照規則排除，也列出來；另外列出「可能被爭的地方」：增減品項如果陳姐說是店的決定、不算，就會變成 9 次。英文版也從對話裡找到了：9/20 陳姐傳「最近外國客人很多 菜單可以加英文嗎」，隔天回「好」。</p>
+<figure class="shot"><img src="files/day16/list.webp" width="1400" height="846" loading="lazy" alt="三個月修改清單"><figcaption>三個月修改清單：共 11 次。</figcaption></figure>
+
+<h2>D｜一張表、一個數字、一則訊息</h2>
+<div class="prompt pre">做三樣東西：
+1. 一個 Excel：日期、她的原話、改了什麼、算第幾次。
+2. 一句結論：一共幾次、超出幾次、追加多少。
+3. 一則我可以直接傳給陳姐的 LINE 訊息，客氣、不吵架，附上紀錄的重點。<button>複製</button></div>
+<figure class="shot"><img src="files/day16/excel.webp" width="1400" height="846" loading="lazy" alt="修改紀錄 Excel"><figcaption>它做的 Excel：前三次「報價內含」，第四次起 NT$500。</figcaption></figure>
+<p><b>結論：共修改 11 次，超出報價內含的 3 次共 8 次，追加 NT$4,000。</b></p>
+<p>訊息先提 8/3 的報價和陳姐當天回的「好 沒問題」，再列報價內含的三次、追加的八次，英文的部分附上當時的對話，最後一句「有哪一項覺得有問題，直接跟我說，我們一起核對」。它還提醒傳之前：牛肉麵的價錢先單獨問清楚；如果陳姐堅持增減品項不算，可以讓到 9 次、NT$3,000。</p>
+<figure class="shot"><img src="files/day16/message.webp" width="1400" height="846" loading="lazy" alt="LINE 訊息草稿"><figcaption>訊息存成文字檔，不會自動傳出去，看過再傳。</figcaption></figure>
+<h3>做成技能包</h3>
+<div class="prompt">把剛剛的算法和做法存成一個技能包，叫「算修改次數」，下一個案子我只要說一句就能重跑。<button>複製</button></div>
+<p>技能包（<a href="day03.html">Day 3</a>）存好之後，下一個案子在資料夾裡說一句「算修改次數」，它就照同樣的規則做，報價每個案子自己讀。第一次用在新案子時，自己核對一下清單。</p>
+<figure class="shot"><img src="files/day16/skill.webp" width="1400" height="846" loading="lazy" alt="技能包"><figcaption>技能包「算修改次數」。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>挑一段跟客人的對話</h3>
+<p>有報價、有修改的最好。</p>
+<h3>匯出成文字檔，先看一個月</h3>
+<p>看它怎麼分，再把你的規則補上。</p>
+<h3>做成技能包</h3>
+<p>下一個案子說一句就能再做一次。卡住了，就把畫面截圖問 Claude。</p>
+<p>下一課：Day 17，尾牙抽獎不用再摺紙條，一段話做出 3D 抽獎大螢幕。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://help.line.me/line/android/?contentId=20007388">LINE 說明：以文字檔備份聊天紀錄</a></li>
+  <li><a href="https://code.claude.com/docs/en/skills">Claude Code：技能包（Skills）</a></li>
+  <li><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文件</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 11 月 26 日。小魚、陳姐、老街麵館、對話和稿件都是示範用的假資料。畫面是用付費帳號、電腦版 Claude 實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+  document.querySelectorAll('.tbl .copy').forEach(function(b){b.onclick=function(){cp(b.closest('tr').querySelector('code').textContent.trim(),b)}});
+})();
+</script>
+</body></html>
