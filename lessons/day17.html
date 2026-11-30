@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 17：尾牙抽獎不用再摺紙條，一段話做出 3D 抽獎大螢幕｜知識共享</title>
+<meta name="description" content="尾牙抽獎還在摺紙條、抽到請假的人、董事長臨時加碼不知道怎麼加？把員工名單、獎項和抽獎規則交給 Claude Code，做出一個 3D 像素風的抽獎網頁：拉霸滾名字、煙火彩帶、只用空白鍵操作、重新整理也不會重複中獎，抽完匯出得獎名單 Excel。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣問";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button,.copy{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.prompt button{position:absolute;top:10px;right:10px}
+.prompt button:hover,.copy:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.shot.mock figcaption::before{content:"示意畫面";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#e4572e;color:#fff;font-size:12px;font-weight:700}
+.lesson ol.steps{counter-reset:s;list-style:none;padding-left:0}
+.lesson ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.lesson ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1a1205;background:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl code{font-size:14px}
+.scroll{overflow-x:auto}
+.bad{color:#d7263d;font-weight:700}.good{color:#1d8a4e;font-weight:700}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 17</span>
+<h1>尾牙抽獎不用再摺紙條：一段話做出 3D 抽獎大螢幕</h1>
+<p class="lead">順發精密（虛構）的總務每年尾牙都要摺 86 張紙條丟進摸彩箱；去年抽二獎，台上喊了三次名字才發現那個人請假沒來。這一課把員工名單、獎項表和抽獎規則交給 Claude Code，做出一個接投影機就能用的 3D 像素風抽獎網頁：名字像拉霸一樣滾、中獎放煙火、只用空白鍵操作，抽完匯出得獎名單 Excel。不會的，就問 Claude。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/BflIjxF1epk?list=PLaAuH9dstA6Q" title="Day 17｜尾牙抽獎不用再摺紙條：一段話做出 3D 抽獎大螢幕" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=BflIjxF1epk&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude 付費方案（用 Claude Code，<a href="day04.html">Day 4</a>）、員工名單（Excel，標出誰請假）、獎項表、抽獎規則。</span></div>
+  <div><b>做出來的東西</b><span>一個 <code>抽獎.html</code>：用 Chrome 打開就能用，不需要網路。另外有一份現場操作說明。</span></div>
+  <div><b>個資</b><span>網頁裡有全公司的名單，檔案只放在自己的電腦上，不要上傳到網路或傳到大群組。</span></div>
+</div>
+
+<h2>A｜先講清楚要什麼</h2>
+<ol class="steps">
+  <li>把三份檔案放進同一個資料夾：<b>員工名單.xlsx</b>（工號、姓名、部門、到職日、尾牙出席）、<b>獎項.xlsx</b>（普獎 30、四獎 10、三獎 5、二獎 3、頭獎 1）、<b>抽獎規則.txt</b>（請假不抽、每人只能中一次、從普獎抽到頭獎、董事長會臨時加碼）。</li>
+  <li>打開電腦版 Claude 的 <b>Code</b> 分頁，選這個資料夾。</li>
+</ol>
+<div class="prompt pre">我是順發精密的總務，1/22 尾牙要在餐廳的大螢幕上抽獎。資料夾裡有員工名單、獎項表和抽獎規則。
+請幫我做一個抽獎網頁，打開就能用，接投影機全螢幕播放。
+我想要現場的人看了會「哇」一聲：3D 的像素風舞台，抽的時候名字像拉霸一樣滾動，中獎的時候有煙火和彩帶。
+先不要寫程式，先說說你打算怎麼做，有不清楚的地方問我。<button>複製</button></div>
+<p>最後一句最好用：先不要寫程式，先說打算怎麼做。它會先讀完三份檔案、核對一遍：出席 76 人、請假 10 人、49 個名額，抽完會有 27 個人沒中；還發現張嘉玲、羅嘉玲、蘇嘉玲這種名字很像的，大螢幕上會一起顯示部門。</p>
+<figure class="shot"><img src="files/day17/check.webp" width="1400" height="846" loading="lazy" alt="資料核對結果和做法"><figcaption>實際畫面（2026 年 11 月 28 日，付費帳號、Sonnet 5.5）：先核對資料，再說打算怎麼做。</figcaption></figure>
+<p>然後它問了 7 個問題（抽到的人不在場怎麼辦、當天出席有變動、加碼時中過獎的人能不能抽……），每一題後面的括號都是它建議的做法。</p>
+<figure class="shot"><img src="files/day17/questions.webp" width="1400" height="846" loading="lazy" alt="它問的 7 個問題"><figcaption>每一題都附上建議，只回答想改的就好。</figcaption></figure>
+
+<h2>B｜補上你的規矩</h2>
+<div class="prompt pre">其他照你的建議。補充三點：
+1. 操作只要按空白鍵：按一下開始滾、再按一下停。
+2. 中獎的人要記下來，就算不小心重新整理也不能再中一次。
+3. 抽完要能匯出一份得獎名單 Excel，不要 CSV，給財會發獎金用。<button>複製</button></div>
+<figure class="shot"><img src="files/day17/three.webp" width="1400" height="846" loading="lazy" alt="補充三點"><figcaption>其他照它的建議，只補自己在意的三點。</figcaption></figure>
+<p>它寫完網頁，會打開 Code 分頁裡的瀏覽器自己試抽、截圖檢查：關掉再打開會不會接著抽、匯出的 Excel 對不對。這次權限模式選 <b>接受編輯</b>：改檔案不用問，要跑指令時會跳出「是否允許」，看過再按。</p>
+
+<h2>C｜用過才知道要改</h2>
+<p>自己打開試抽一輪，哪裡不順手直接說。這次試完提了兩件事：</p>
+<div class="prompt">有個問題 每個獎項要能決定一次抽幾人 四獎一次只抽一個要跑10次浪費時間<button>複製</button></div>
+<p>它加了一個設定面板：按 <b>B</b>，每個獎項可以填 1 到 30 人，四獎按「一次抽完」就十個人一起出來。</p>
+<figure class="shot"><img src="files/day17/batch_panel.webp" width="1400" height="788" loading="lazy" alt="每個獎項一次抽幾人"><figcaption>按 B：每個獎項一次抽幾人。</figcaption></figure>
+<div class="prompt">音效能改嗎 音效太難聽了<button>複製</button></div>
+<p>原本像電子嗶嗶聲，它改成木琴、鼓聲、銅管和掌聲，另外存了一個「音效試聽.wav」，先聽過再決定要不要用。</p>
+
+<h2>D｜實際抽一輪</h2>
+<ol class="steps">
+  <li>用 Chrome 打開 <code>抽獎.html</code>（不要用無痕視窗）。先按 <b>彩排</b> 試抽，彩排的紀錄不會算進正式名單；尾牙當天再按 <b>正式抽獎</b>。</li>
+  <li>按空白鍵進入舞台。再按一下開始滾、再按一下停；結果出來後再按一下換下一抽。順序固定：普獎 → 四獎 → 三獎 → 二獎 → 頭獎。簡報筆的「下一頁」鍵效果一樣。</li>
+</ol>
+<figure class="shot"><img src="files/day17/stage.webp" width="1400" height="788" loading="lazy" alt="普獎一次抽 10 人"><figcaption>Claude Code 做出來的抽獎網頁：普獎一次 10 人，名字下面有部門和工號。</figcaption></figure>
+<table class="tbl"><tr><th>臨時狀況</th><th>怎麼做</th></tr>
+<tr><td>中獎的人不在場</td><td>結果畫面按 <b>R</b>，在那個人旁邊按「不在場，作廢」（要按兩次），名額放回去再抽。</td></tr>
+<tr><td>董事長加碼</td><td>按 <b>A</b>，填獎品、名額、一次抽幾人，選「下一個就抽」或「頭獎之前抽」。</td></tr>
+<tr><td>看所有中獎的人</td><td>按 <b>W</b> 開中獎總表。</td></tr>
+<tr><td>不小心重新整理或關掉</td><td>重新打開，按空白鍵，會接著原來的進度，已經中獎的人不會再被抽到。</td></tr>
+<tr><td>抽完</td><td>按 <b>E</b> 下載得獎名單 Excel。</td></tr></table>
+<figure class="shot"><img src="files/day17/absent.webp" width="1400" height="788" loading="lazy" alt="有人不在場"><figcaption>按 R：有人不在場，作廢後名額再抽一次。</figcaption></figure>
+<figure class="shot"><img src="files/day17/bonus.webp" width="1400" height="788" loading="lazy" alt="董事長加碼"><figcaption>按 A：董事長加碼 2 位、各 1 萬元。</figcaption></figure>
+<figure class="shot"><img src="files/day17/grand.webp" width="1400" height="788" loading="lazy" alt="頭獎"><figcaption>頭獎：燈光先暗下來，滾比較久再揭曉。</figcaption></figure>
+<p>匯出的 Excel 有三張工作表：<b>得獎名單</b>（獎項、獎品、現金金額、工號、姓名、部門、抽出時間、簽收欄）、<b>獎項統計</b>、<b>不在場重抽紀錄</b>。現金獎的金額會自動帶進來，禮券和實物留白。</p>
+<figure class="shot"><img src="files/day17/excel.webp" width="1400" height="562" loading="lazy" alt="得獎名單 Excel"><figcaption>網頁匯出的得獎名單 Excel（節錄最後幾列）。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>準備名單和獎項</h3>
+<p>用 Excel 就好，請假的人標出來。</p>
+<h3>請它先說怎麼做</h3>
+<p>回答它的問題，再請它動手。</p>
+<h3>彩排一次</h3>
+<p>用尾牙那天要用的電腦接投影機和喇叭，按空白鍵抽一輪，再試一次加碼和不在場。卡住了，就把畫面截圖問 Claude。</p>
+<p>下一課：Day 18，120 人的尾牙座位，照部門、素食、誰不想跟誰同桌自動排好，做成可以旋轉的 3D 場地圖。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://code.claude.com/docs/en/overview">Claude Code 官方文件</a></li>
+  <li><a href="https://code.claude.com/docs/en/desktop">Claude Code 電腦版</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 11 月 28 日。順發精密、員工名單、獎項都是示範用的假資料，抽獎畫面上的名字是隨機抽出來的。畫面是用付費帳號、電腦版 Claude 實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+  document.querySelectorAll('.tbl .copy').forEach(function(b){b.onclick=function(){cp(b.closest('tr').querySelector('code').textContent.trim(),b)}});
+})();
+</script>
+</body></html>
