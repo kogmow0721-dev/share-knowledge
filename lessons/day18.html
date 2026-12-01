@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 18：主管的家眷不能坐主桌，董事長的可以？尾牙座位這樣排｜知識共享</title>
+<meta name="description" content="120 人、12 桌的尾牙座位：把報名表和排桌規則交給 Claude，讓它先列出互相打架的規則問你、排完逐條檢查，再做成打名字就找到位子的 3D 宴會廳。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣問";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button,.copy{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.prompt button{position:absolute;top:10px;right:10px}
+.prompt button:hover,.copy:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.shot.mock figcaption::before{content:"示意畫面";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#e4572e;color:#fff;font-size:12px;font-weight:700}
+.lesson ol.steps{counter-reset:s;list-style:none;padding-left:0}
+.lesson ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.lesson ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1a1205;background:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl code{font-size:14px}
+.scroll{overflow-x:auto}
+.bad{color:#d7263d;font-weight:700}.good{color:#1d8a4e;font-weight:700}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 18</span>
+<h1>主管的家眷不能坐主桌，董事長的可以？尾牙座位這樣排</h1>
+<p class="lead">順發精密（虛構）尾牙 120 人、12 桌，剛好沒有空位。主管坐主桌，主管家眷回部門桌；吃素的要集中；有兩位同仁不能同桌。這一課把報名表和排桌規則交給 Claude 的聊天分頁排座位，再做成可以搜尋的 3D 宴會廳。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/GWuY7s_0t4A?list=PLaAuH9dstA6Q" title="主管的家眷不能坐主桌，董事長的可以？尾牙座位這樣排" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=GWuY7s_0t4A&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude（聊天分頁就能做）、報名表（Excel）、寫成條列的排桌規則。</span></div>
+  <div><b>練習檔</b><span><a href="files/day18/報名表.xlsx" download>報名表.xlsx</a>、<a href="files/day18/排桌規則.txt" download>排桌規則.txt</a>（虛構資料）</span></div>
+  <div><b>方案和個資</b><span>建立檔案的功能各方案都有，免費方案用量較少。座位頁有全公司姓名，只分享給公司的人。</span></div>
+</div>
+
+<h2>A｜先讓它挑毛病</h2>
+<p>附上兩個檔案，貼這段：</p>
+<div class="prompt pre">我是順發精密的總務，1/22 尾牙要排座位，附件是報名表（含家眷一共 120 人）和排桌規則。
+請先照規則把 12 桌排好，每一條規則都要做到；如果有排不下、或規則互相打架的地方，先列出來問我，不要自己決定。<button>複製</button></div>
+<figure class="shot"><img src="files/day18/ask.webp" width="1360" height="680" loading="lazy" alt="附上檔案和需求"><figcaption>實際畫面（2026 年 11 月 30 日，付費帳號、Sonnet 5.5）。</figcaption></figure>
+<p>它先列出 4 個衝突：兩位主管吃素（主桌還是素食桌）、董事長和總經理的家眷沒有部門桌可回、有人攜伴人數和備註對不上、各部門湊不成整桌。</p>
+<figure class="shot"><img src="files/day18/conflicts.webp" width="1400" height="708" loading="lazy" alt="四個衝突"><figcaption>它沒有馬上排，先問。</figcaption></figure>
+<figure class="shot"><img src="files/day18/question.webp" width="1400" height="576" loading="lazy" alt="選項式提問"><figcaption>每題附選項。示範選的是：素食主管坐素食桌、董總家眷坐主桌、攜伴人數先跟本人確認、打散人數最少。</figcaption></figure>
+
+<h2>B｜排好，逐條檢查</h2>
+<p>大約 9 分鐘後拿到一份 Excel：座位圖、各桌名單、規則檢查。看「規則檢查」分頁，一條一條確認。</p>
+<figure class="shot"><img src="files/day18/map.webp" width="1400" height="1078" loading="lazy" alt="座位圖"><figcaption>照宴會廳位置排的座位圖。</figcaption></figure>
+<figure class="shot"><img src="files/day18/check.webp" width="1400" height="647" loading="lazy" alt="規則檢查"><figcaption>每條規則通過與否。</figcaption></figure>
+
+<h2>C｜做成 3D 查座位</h2>
+<div class="prompt pre">排好了，做成一個 3D 宴會廳讓大家查座位：舞台在最前面、兩側有音響、門口在右後方，12 張圓桌照位置擺好。
+上面放一個搜尋框，打名字就把鏡頭轉到那一桌、那桌亮起來，旁邊列出同桌的人。
+素食桌、輪椅、兒童椅、孕婦要看得出來。<button>複製</button></div>
+<p>第一次打開畫面是壞的：在 MacBook 上像放大兩倍。照看到的樣子回報：</p>
+<figure class="shot"><img src="files/day18/bug.webp" width="1400" height="756" loading="lazy" alt="畫面放大兩倍"><figcaption>打開後只看到左上角。</figcaption></figure>
+<div class="prompt pre">打開以後鏡頭偏掉了：只看得到左半邊，舞台和右邊幾桌被右側面板擋住。請讓「全景」一次看得到整個宴會廳和 12 張桌子，視窗寬窄都要對。<button>複製</button></div>
+<div class="prompt pre">還是一樣。我用的是 MacBook，3D 畫面像整個放大了兩倍，只看得到左上那一塊，舞台跑到面板後面。你測的跟我看到的不一樣，請查高解析度螢幕的情況。<button>複製</button></div>
+<figure class="shot"><img src="files/day18/fixed.webp" width="1400" height="846" loading="lazy" alt="修好的全景"><figcaption>第二次回報後找到原因：它的測試螢幕解析度和 MacBook 不同。</figcaption></figure>
+<figure class="shot"><img src="files/day18/search.webp" width="1400" height="756" loading="lazy" alt="搜尋姓名"><figcaption>打名字，鏡頭轉到那一桌。</figcaption></figure>
+
+<h2>D｜臨時有人不來</h2>
+<div class="prompt pre">品管部的朱美玲和沈冠宇臨時說不來了（朱美玲的家眷也不來）。幫我重排，其他人盡量不要動；座位表和 3D 查詢頁一起更新。<button>複製</button></div>
+<p>只有 5 號桌少 3 人，其他人沒動；多了「異動紀錄」分頁。它建議可以多移一位同仁，但沒有自己動手。</p>
+<figure class="shot"><img src="files/day18/change.webp" width="1400" height="772" loading="lazy" alt="更新後的座位表"><figcaption>117 人的更新版。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>把規則寫成條列</h3><p>誰坐主桌、誰要分開、素食和特殊需求。</p>
+<h3>加上那一句</h3><p>「規則互相打架的地方，先列出來問我，不要自己決定。」</p>
+<h3>抽查三個人</h3><p>打名字看位子對不對，再發給同事。</p>
+<p>下一課：Day 19，年度回顧不用請剪輯師？用照片和業績做尾牙開場動畫。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude 建立與編輯檔案（說明中心）</a></li>
+  <li><a href="https://support.claude.com/en/articles/9547008-publish-and-share-artifacts">分享成品（說明中心）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 11 月 30 日。順發精密、報名表、規則都是示範用的假資料。畫面是用付費帳號、電腦版 Claude 聊天分頁實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+  document.querySelectorAll('.tbl .copy').forEach(function(b){b.onclick=function(){cp(b.closest('tr').querySelector('code').textContent.trim(),b)}});
+})();
+</script>
+</body></html>
