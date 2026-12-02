@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 19：年度回顧不用請剪輯師？業績表丟給 Claude，做出 8-bit 尾牙開場動畫｜知識共享</title>
+<meta name="description" content="尾牙開場年度回顧不用剪片：把每月業績和大事記丟給 Claude，做出一分半的像素風動畫網頁、8-bit 背景音樂，還有離線版和現場操作說明。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣問";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button,.copy{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.prompt button{position:absolute;top:10px;right:10px}
+.prompt button:hover,.copy:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.shot.mock figcaption::before{content:"示意畫面";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#e4572e;color:#fff;font-size:12px;font-weight:700}
+.lesson ol.steps{counter-reset:s;list-style:none;padding-left:0}
+.lesson ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.lesson ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1a1205;background:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl code{font-size:14px}
+.scroll{overflow-x:auto}
+.bad{color:#d7263d;font-weight:700}.good{color:#1d8a4e;font-weight:700}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 19</span>
+<h1>年度回顧不用請剪輯師？業績表丟給 Claude，做出 8-bit 尾牙開場動畫</h1>
+<p class="lead">尾牙開場要放年度回顧，公司沒有人會剪片。這一課把每月業績和大事記丟給 Claude 的聊天（免費方案），做成一分半的像素風動畫網頁：每個月一幕、柱狀圖、8-bit 背景音樂，投影機直接播。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fBTmXkNS84E?list=PLaAuH9dstA6Q" title="年度回顧不用請剪輯師？業績表丟給 Claude，做出 8-bit 尾牙開場動畫" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=fBTmXkNS84E&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude（聊天就能做，免費方案可以）、每月業績（Excel）、今年的大事（文字就好，不用排順序）。</span></div>
+  <div><b>練習檔</b><span><a href="files/day19/2026業績.xlsx" download>2026業績.xlsx</a>、<a href="files/day19/2026大事記.txt" download>2026大事記.txt</a>（虛構資料）</span></div>
+  <div><b>先講清楚</b><span>它沒有真的照片和影片，也看不到畫面、聽不到聲音。尾牙前一定要用現場的電腦從頭播一次。</span></div>
+</div>
+
+<h2>A｜把資料丟進去</h2>
+<p>附上兩個檔案，貼這段：</p>
+<div class="prompt pre">我是順發精密的總務，1/22 尾牙開場要放一段 2026 年度回顧，大約一分半，用宴會廳的投影機播。附件是今年的每月業績和大事記（大事記還沒排順序）。
+公司沒人會剪片，請直接做成一個動畫網頁：像素遊戲風格，按空白鍵開始，自動一幕一幕播。每件大事配一個像素小場景，業績用數字跳動和長條圖，最後停在「2027 一起加油」。
+數字一定要跟附件一樣，不要自己編；不確定的地方先問我。<button>複製</button></div>
+<figure class="shot"><img src="files/day19/ask.webp" width="730" height="340" loading="lazy" alt="附上業績和大事記"><figcaption>實際畫面（2026 年 11 月 30 日，claude.ai 網頁版聊天，免費方案、Sonnet 5.5）。</figcaption></figure>
+<p>大約五分鐘，右邊出現做好的網頁。它還先問了幾件事：12 月是預估要不要標、2 月和 7 月比去年同月低要不要照實放、畫面上的同仁姓名要不要放、要不要加音樂。</p>
+<figure class="shot"><img src="files/day19/low.webp" width="720" height="260" loading="lazy" alt="它問的事"><figcaption>業績差的月份要不要照實放，它把決定留給你。</figcaption></figure>
+<figure class="shot"><img src="files/day19/scene.webp" width="1400" height="788" loading="lazy" alt="做出來的動畫"><figcaption>每個月一幕像素場景，下面的柱狀圖一根一根冒出來。</figcaption></figure>
+
+<h2>B｜修改意見一次講清楚</h2>
+<div class="prompt pre">2 月和 7 月照實放，不用藏。12 月等實績出來我再告訴你；離職不用放；姓名可以放，本人都同意了。
+總經理看過了，三個意見：
+1. 颱風那段不要拍得太慘，重點放在隔天大家一起清廠房。
+2. 老陳退休要單獨一幕，他做了 31 年。
+3. 加一段 8-bit 背景音樂，跟著畫面節奏，最後一幕音樂停在「2027 一起加油」。<button>複製</button></div>
+<figure class="shot"><img src="files/day19/typhoon.webp" width="720" height="270" loading="lazy" alt="改好的說明"><figcaption>颱風段改成隔天大家一起清廠房，老陳單獨一幕，音樂用瀏覽器即時合成，不用音檔。</figcaption></figure>
+<figure class="shot"><img src="files/day19/laochen.webp" width="1400" height="788" loading="lazy" alt="老陳退休那一幕"><figcaption>同事圍著老陳拍手，年資跳到 31 年。</figcaption></figure>
+<p>它也老實說：它只能檢查程式，沒辦法聽音樂、看畫面，請你用現場同款電腦完整播一次。</p>
+
+<h2>C｜現場要用</h2>
+<div class="prompt pre">「這一年的成績」那幕，「新客戶」那一格太窄，字變成直的，請修好。
+尾牙當天是用筆電接投影機，現場要用：
+1. 加上左右鍵跳上一幕、下一幕，董事長可能會插話，要能倒回去。
+2. 宴會廳網路不穩，請給我一個存在電腦裡就能開的離線版檔案。
+3. 最後給我一段現場操作說明，我印出來貼在筆電旁邊。<button>複製</button></div>
+<figure class="shot"><img src="files/day19/keys.webp" width="720" height="290" loading="lazy" alt="左右鍵和離線版"><figcaption>左右鍵換幕、離線版 .html 檔，雙擊就能開，不用連網。</figcaption></figure>
+<figure class="shot"><img src="files/day19/sheet.webp" width="720" height="400" loading="lazy" alt="現場操作說明"><figcaption>開場前、正式開始、臨時狀況、小提醒，印出來貼在筆電旁邊。</figcaption></figure>
+<figure class="shot"><img src="files/day19/end.webp" width="1400" height="788" loading="lazy" alt="最後一幕"><figcaption>播完停在「2027 一起加油！」。</figcaption></figure>
+
+<h2>剪輯師會失業嗎？</h2>
+<p>以業績和大事為主的一分半開場，不用剪片也做得出來。但它沒有真的照片和影片，也看不到畫面；人和回憶要靠你放進去。</p>
+
+<h2>今天的作業</h2>
+<h3>寫下今年十件大事</h3><p>不用排順序，想到什麼寫什麼。</p>
+<h3>附上每月業績</h3><p>加一句「金額一定要跟附件一樣，不要自己編；不確定的地方先問我」。</p>
+<h3>現場電腦播一次</h3><p>聲音、全螢幕、左右鍵都試過。</p>
+<p>下一課：Day 20，年終獎金讓 Claude 算，比老闆算公平？</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude 建立與編輯檔案（說明中心）</a></li>
+  <li><a href="https://support.claude.com/en/articles/9547008-share-artifacts">分享成品（說明中心）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 11 月 30 日。順發精密、業績、大事記都是示範用的假資料。畫面是用免費方案、claude.ai 網頁版聊天實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+  document.querySelectorAll('.tbl .copy').forEach(function(b){b.onclick=function(){cp(b.closest('tr').querySelector('code').textContent.trim(),b)}});
+})();
+</script>
+</body></html>
