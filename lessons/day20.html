@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 20：年終獎金讓 Claude 算，比老闆算公平？它先抓出一條可能違法的規定｜知識共享</title>
+<meta name="description" content="86 人的年終獎金交給 Claude：它先抓出辦法把產假也算進請假打折、可能違反性別平等工作法，每一筆寫出算式，再做成給老闆拉的網頁。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣問";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button,.copy{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.prompt button{position:absolute;top:10px;right:10px}
+.prompt button:hover,.copy:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.shot.mock figcaption::before{content:"示意畫面";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#e4572e;color:#fff;font-size:12px;font-weight:700}
+.lesson ol.steps{counter-reset:s;list-style:none;padding-left:0}
+.lesson ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.lesson ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1a1205;background:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700}
+.tbl code{font-size:14px}
+.scroll{overflow-x:auto}
+.bad{color:#d7263d;font-weight:700}.good{color:#1d8a4e;font-weight:700}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 20</span>
+<h1>年終獎金讓 Claude 算，比老闆算公平？它先抓出一條可能違法的規定</h1>
+<p class="lead">順發精密（虛構）年終總額 350 萬，辦法寫「全年請假超過 10 天打八折，事假、病假、其他假都算」。這一課把 86 人的考核表和辦法交給 Claude 的聊天（免費方案），照辦法算出每個人的年終、每筆寫出算式，再做成給老闆拉的網頁。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/t0OHFerqVS4?list=PLaAuH9dstA6Q" title="年終獎金讓 Claude 算，比老闆算公平？它先抓出一條可能違法的規定" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=t0OHFerqVS4&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude（聊天就能做，免費方案可以）、考核表（Excel）、打成文字的年終辦法。</span></div>
+  <div><b>練習檔</b><span><a href="files/day20/員工考核.xlsx" download>員工考核.xlsx</a>、<a href="files/day20/年終獎金辦法.txt" download>年終獎金辦法.txt</a>（虛構資料）</span></div>
+  <div><b>先講清楚</b><span>影片和這頁都不是法律意見。實際的案子請問法務或勞工局。薪資有個資，只給需要的人看。</span></div>
+</div>
+
+<h2>A｜先讓它挑毛病</h2>
+<p>附上兩個檔案，貼這段：</p>
+<div class="prompt pre">我是順發精密的人資，要算 2026 年終獎金。附件是全公司的考核表和公司的年終獎金辦法。
+請照辦法算出每個人的年終，每一筆都寫出怎麼算的，總額不能超過 350 萬。辦法裡如果有寫不清楚、或可能有問題的地方，先列出來問我，不要自己決定。<button>複製</button></div>
+<figure class="shot"><img src="files/day20/ask.webp" width="730" height="340" loading="lazy" alt="附上考核表和辦法"><figcaption>實際畫面（2026 年 11 月 30 日，claude.ai 網頁版聊天，免費方案、Sonnet 5.5）。</figcaption></figure>
+<p>它沒有馬上算，先列出六個問題：預定離職的人、沒交考績的人、產假和陪產假算不算請假、到職月數怎麼數、總額要分完代表倍數只是比重、百元怎麼取。</p>
+<figure class="shot"><img src="files/day20/leave.webp" width="720" height="380" loading="lazy" alt="產假和陪產假"><figcaption>四位剛生寶寶的同仁照字面會被打八折。它說它不是律師，建議先問法務或勞動局。</figcaption></figure>
+<div class="note"><b>法條原文</b><br>性別平等工作法第 21 條第 2 項：受僱者依第 14 條到第 20 條請求（包括產假、陪產檢及陪產假）時，「雇主不得視為缺勤而影響其全勤獎金、考績或為其他不利之處分」。（<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030014&amp;flno=21">全國法規資料庫</a>，2026 年 11 月 30 日查）</div>
+<figure class="shot"><img src="files/day20/su.webp" width="720" height="200" loading="lazy" alt="到職滿一年的邊界"><figcaption>1 月 11 日到職的同仁，到 1/20 發放日已滿一年，要不要按比例？</figcaption></figure>
+
+<h2>B｜每一筆都有算式</h2>
+<p>照它的問題一條一條回答：</p>
+<div class="prompt pre">1. 呂俊宏確定 12/15 離職，照辦法不發。
+2. 梁承恩先用 B 算，表上標「暫定」，考績交了再更新。
+3. 產假、陪產假不算進請假天數。潘冠宇的病假照辦法打八折。
+4. 在職月數照天數算到 12/31，取到小數點後一位；蘇振宇也一樣按比例。
+5. 照比例把 350 萬分完沒錯；百元無條件捨去，零頭進職工福利金。
+6. 月薪欄就是基本額，辦法是定稿。<button>複製</button></div>
+<figure class="shot"><img src="files/day20/done.webp" width="657" height="480" loading="lazy" alt="Excel 試算"><figcaption>78 人實發 3,496,300 元，零頭 3,700 元進職工福利金。</figcaption></figure>
+<figure class="shot"><img src="files/day20/formula.webp" width="720" height="220" loading="lazy" alt="每一筆的算式"><figcaption>每個人最後一欄寫出整個算法：月薪 × 考績倍數 × 在職月數 × 請假折扣，再照比例分。</figcaption></figure>
+
+<h2>C｜老闆自己拉</h2>
+<div class="prompt pre">老闆想自己調看看。請做一個給老闆看的網頁：上面有 A、B、C、D 四個考績倍數的拉桿，總額固定 350 萬，拉的時候每個人的金額即時跟著變；最下面列出跟原本算法差最多的十個人，差多少。
+產假、陪產假不打折這條要固定住，拉桿怎麼拉都不能讓這四個人被打折。<button>複製</button></div>
+<figure class="shot"><img src="files/day20/slider.webp" width="1400" height="1008" loading="lazy" alt="拉桿網頁"><figcaption>考績倍數做成拉桿，總額固定 350 萬，每個人的金額即時變；產假、陪產假的四位標「產／陪產假不計」。</figcaption></figure>
+<figure class="shot"><img src="files/day20/top10.webp" width="1400" height="1008" loading="lazy" alt="差最多的十個人"><figcaption>把 D 拉到 0，考績 D 的兩位年終直接變 0。底線可以鎖住，拉到哪裡還是老闆決定。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>把年終辦法打成文字</h3><p>一條一條寫，包括請假、到職、離職怎麼算。</p>
+<h3>加上那一句</h3><p>「辦法裡如果有寫不清楚、或可能有問題的地方，先列出來問我，不要自己決定。」</p>
+<h3>抽三個人看算式</h3><p>看算式合不合你們的規矩，再交給老闆。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude 建立與編輯檔案（說明中心）</a></li>
+  <li><a href="https://support.claude.com/en/articles/9547008-share-artifacts">分享成品（說明中心）</a></li>
+  <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030014&amp;flno=21">性別平等工作法第 21 條（全國法規資料庫）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 11 月 30 日。順發精密、考核表、年終辦法都是示範用的假資料。畫面是用免費方案、claude.ai 網頁版聊天實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+  document.querySelectorAll('.tbl .copy').forEach(function(b){b.onclick=function(){cp(b.closest('tr').querySelector('code').textContent.trim(),b)}});
+})();
+</script>
+</body></html>
