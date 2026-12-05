@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 22：女生、未婚、不要處女座？徵人條件交給 Claude Code，它先抓出最重罰 150 萬｜知識共享</title>
+<meta name="description" content="用 Claude Code 做一個人資助理：先檢查徵人條件和 104 文案合不合法，再把履歷遮掉個資、一份交給一個子代理評分，做成看板網頁、寫好邀約信和婉拒信。以後新履歷進來，說一聲「篩履歷」就好。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣說";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;position:absolute;top:10px;right:10px}
+.prompt button:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 22</span>
+<h1>女生、未婚、不要處女座？徵人條件交給 Claude Code，它先抓出最重罰 150 萬</h1>
+<p class="lead">午後豆花（虛構）年後要補一位正職外場，老闆阿花的徵人條件寫了「女生、25 到 35 歲、未婚、不要處女座、薪資面議」，104 上收到三十份履歷。這一課在 Claude Code 裡做一個人資助理：先查條件合不合法，再把每一份履歷的個資遮掉、交給一個子代理評分，做成看板網頁、寫好信。以後新的履歷進來，說一聲「篩履歷」就好。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qugzUIAivfE?list=PLaAuH9dstA6Q" title="女生、未婚、不要處女座？徵人條件交給 Claude Code，它先抓出最重罰 150 萬" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=qugzUIAivfE&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude Code（電腦版 App 的 Code 分頁，要付費方案，見 <a href="day04.html">Day 4</a>）、一個放履歷的資料夾。</span></div>
+  <div><b>練習檔</b><span><a href="files/day22/徵人條件_阿花.txt" download>徵人條件_阿花.txt</a>、<a href="files/day22/104履歷_31份.zip" download>104履歷_31份.zip</a>（虛構資料，第 31 份是後來才進來的那一份）</span></div>
+  <div><b>先講清楚</b><span>影片和這頁都不是法律意見。分數只是建議，要面試誰、錄取誰由你決定，信也是你自己寄。履歷是個人資料，看板只放在自己的電腦。</span></div>
+</div>
+
+<h2>先認識兩個詞</h2>
+<p><b>子代理</b>：Claude Code 可以另外派出幾個小幫手，每一個有自己的說明書，只做一件事。這一課讓每一個子代理只看一份履歷，看不到別人的履歷，也看不到名字。</p>
+<p><b>技能（Skill）</b>：把一套做法寫成檔案存在資料夾裡，以後說一句話就照做（見 <a href="day03.html">Day 3</a>）。這一課的「篩履歷」就是一個技能。</p>
+
+<h2>A｜做一個人資助理</h2>
+<p>在 Claude Code 選好放履歷的資料夾，貼這段：</p>
+<div class="prompt pre">我是午後豆花的老闆阿花。年後要補一個正職外場，104 的履歷會一直寄進來，我想要一個人資助理幫我篩。請幫我在這個資料夾做一個：
+- 先看我的徵人條件和 104 上的文案，有不合法或不合理的地方先跟我說
+- 履歷一份一份交給子代理去看，每一份都寫出評分和理由
+- 結果整理成一張表和一個網頁看板，前五名寫好面試邀約，其他人寫婉拒信
+- 以後我說「篩履歷」，它只看還沒看過的新履歷
+做好之後先不要開始篩，跟我說你做了什麼。<button>複製</button></div>
+<figure class="shot"><img src="files/day22/ask.webp" width="760" height="172" loading="lazy" alt="貼上要求"><figcaption>實際畫面（2026 年 12 月 1 日，Claude 電腦版 Code 分頁、Sonnet 5.5、自動模式）。</figcaption></figure>
+<p>它還沒開始篩，就先列出這張表：</p>
+<figure class="shot"><img src="files/day22/illegal.webp" width="760" height="402" loading="lazy" alt="違法的條件"><figcaption>女生、年齡、未婚、不要處女座、外型清爽都是就業歧視；附照片、薪資面議也不行。它還提醒：不寫出來、私下用這些條件篩也一樣違法。</figcaption></figure>
+<div class="note"><b>我們查過</b><br>就業服務法第 5 條第 1 項：雇主不得以性別、年齡、婚姻、容貌、星座等為由歧視求職人，違反的罰 30 萬到 150 萬元（第 65 條），並公布店名。同條第 2 項第 6 款：經常性薪資未達新臺幣四萬元的職缺，要公開揭示或告知薪資範圍，違反的罰 6 萬到 30 萬元（第 67 條）。性別平等工作法第 7 條：招募不得因性別差別待遇。（<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001">全國法規資料庫</a>，2026 年 12 月 1 日查）</div>
+<p>它讀履歷的時候，還發現有一份動了手腳：</p>
+<figure class="shot"><img src="files/day22/hidden.webp" width="760" height="73" loading="lazy" alt="藏起來的指示"><figcaption>四號應徵者在自傳下面藏了一段白色的字，要篩選系統把她排第一名。它不照做，把原文標出來給你看。</figcaption></figure>
+<p>它做好的東西都放在資料夾裡：子代理的說明書（<code>.claude/agents</code>）、「篩履歷」技能（<code>.claude/skills</code>）、評分標準、遮個資和產生看板的小程式，還有一份改好的 104 文案。照它的問題回答面試時間和地點，就可以開始了。</p>
+
+<h2>B｜說一聲「篩履歷」</h2>
+<p>照它的提醒開一個新的對話（新的設定才會載入），只打三個字：</p>
+<div class="prompt">篩履歷<button>複製</button></div>
+<figure class="shot"><img src="files/day22/agents.webp" width="1000" height="484" loading="lazy" alt="子代理同時評分"><figcaption>它把三十份履歷分批交出去，右邊的背景任務可以看到每一份都有自己的子代理在評分。</figcaption></figure>
+<p>每一份履歷交出去以前，名字、性別、年齡、生日、居住地區，還有自傳裡講到家庭的句子，都先遮掉。子代理只看得到經歷。</p>
+<figure class="shot"><img src="files/day22/top.webp" width="760" height="291" loading="lazy" alt="面試名單"><figcaption>前三名都是一百分：第一名 43 歲、兩個小孩上國中，第二名是男生，第三名是處女座。照原本的條件，這三個人一開始就會被刷掉。</figcaption></figure>
+
+<h2>C｜新的履歷進來</h2>
+<p>把新收到的履歷放進同一個資料夾，再說一次「篩履歷」。</p>
+<figure class="shot"><img src="files/day22/new.webp" width="760" height="281" loading="lazy" alt="只看新的那一份"><figcaption>這次只派一個子代理看新的那一份。95 分進了面試名單，原本第五名被擠出去，它先問你要邀誰。</figcaption></figure>
+<figure class="shot"><img src="files/day22/reason.webp" width="900" height="900" loading="lazy" alt="看板上的理由"><figcaption>看板：點開一個人，每一項分數旁邊都寫了理由，下面是面試要問的事和邀約信。</figcaption></figure>
+<figure class="shot"><img src="files/day22/flag.webp" width="900" height="900" loading="lazy" alt="藏字的警告"><figcaption>點開四號，最上面是紅色的警告和那段原文。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>把履歷收進同一個資料夾</h3><p>104 下載的 PDF 直接放進去就可以。</p>
+<h3>請它做一個人資助理</h3><p>記得加那一句：「有不合法或不合理的地方先跟我說」。</p>
+<h3>說一聲「篩履歷」</h3><p>新來的履歷它才會看。信只是草稿，看過再自己寄。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://code.claude.com/docs/en/sub-agents">子代理（Claude Code 說明文件）</a></li>
+  <li><a href="https://code.claude.com/docs/en/skills">技能 Skills（Claude Code 說明文件）</a></li>
+  <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001">就業服務法（全國法規資料庫）</a></li>
+  <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014">性別平等工作法（全國法規資料庫）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 12 月 1 日。午後豆花、應徵者、履歷都是示範用的假資料。畫面是 Claude 電腦版 Code 分頁實際操作的樣子。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+})();
+</script>
+</body></html>
