@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 23：五千則評論老闆看不完？Claude Code 派 13 個分身逐則讀完，連洗負評都抓出來｜知識共享</title>
+<meta name="description" content="三家店兩年的 Google 評論、外送評論和 LINE 客服紀錄共五千多則，交給 Claude Code 拆成十三份、派子代理逐則讀完。它找出每件事從哪一天開始、集中在哪家店，抓出一週二十三則可疑的一星評論，寫好改善報告，做成可以點的圖表網頁。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣說";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;position:absolute;top:10px;right:10px}
+.prompt button:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 23</span>
+<h1>五千則評論老闆看不完？Claude Code 派 13 個分身逐則讀完，連洗負評都抓出來</h1>
+<p class="lead">午後豆花（虛構）有三家分店，兩年下來累積了五千多則顧客回饋：Google 評論、外送平台評論、LINE 客服紀錄。老闆沒有時間一則一則看。這一課請 Claude Code 把資料拆成幾份，派子代理每一則都讀過，再合起來找出客人在抱怨什麼、從哪一天開始、集中在哪家店，最後寫成改善報告和一個可以點的圖表網頁。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/BArjH44P-bM?list=PLaAuH9dstA6Q" title="五千則評論老闆看不完？Claude Code 派 13 個分身逐則讀完，連洗負評都抓出來" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=BArjH44P-bM&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude Code（電腦版 App 的 Code 分頁，要付費方案，見 <a href="day04.html">Day 4</a>）、一個放顧客回饋的資料夾。不需要 API 金鑰。</span></div>
+  <div><b>練習檔</b><span><a href="files/day23/午後豆花_顧客回饋.zip" download>午後豆花_顧客回饋.zip</a>（虛構資料，三個 CSV 檔，共 5,213 則）</span></div>
+  <div><b>先講清楚</b><span>評論只看得出問題在哪裡、從什麼時候開始，查不出原因，原因要自己去店裡確認。可疑評論只是可疑，要不要檢舉由你判斷。</span></div>
+</div>
+
+<h2>先認識一個詞</h2>
+<p><b>子代理</b>：Claude Code 可以另外派出幾個小幫手，每一個只負責一件事，做完把結果交回來。這一課每個子代理負責讀一份評論，十幾個同時讀。資料太多、一次讀不完的時候，就用這個方法。</p>
+
+<h2>A｜一段話交代</h2>
+<p>把顧客回饋的檔案放進同一個資料夾，在 Claude Code 選好這個資料夾，貼這段：</p>
+<div class="prompt pre">這個資料夾是我們豆花店三家分店兩年的顧客回饋，有 Google 評論、外送平台評論和 LINE 客服紀錄，加起來五千多則。我想知道客人到底在抱怨什麼。
+請你每一則都真的讀過，不要用關鍵字判斷。資料很多，可以拆成幾份，派子代理同時讀。每一則標出是好評還是負評、在講哪一類的事（口味、配料、服務、結帳、等候、環境、外送包裝……），再寫一句重點。
+讀完以後合併起來告訴我：客人最常抱怨的是哪幾件事、從什麼時候開始、集中在哪家店或哪個平台。也幫我看看有沒有可疑的評論。
+最後寫一份給老闆看的改善報告，再做一個可以點來點去的圖表網頁。<button>複製</button></div>
+<figure class="shot"><img src="files/day23/ask.webp" width="900" height="282" loading="lazy" alt="貼上要求"><figcaption>實際畫面（2026 年 12 月 6 日，Claude 電腦版 Code 分頁、Sonnet 5.5、自動模式）。最要緊的是「每一則都真的讀過，不要用關鍵字判斷」這一句。</figcaption></figure>
+
+<h2>B｜派分身去讀</h2>
+<p>它先把 5,213 則拆成十三份，每份三、四百則，再派出十三個子代理同時讀。</p>
+<figure class="shot"><img src="files/day23/agents.webp" width="1000" height="625" loading="lazy" alt="十三個子代理同時讀"><figcaption>右邊的背景任務可以看到每一份都有自己的子代理。</figcaption></figure>
+<p>每個子代理把自己那一份的每一則標好：好評、負評還是中性，在講哪一類的事，再寫一句摘要。全部讀完以後，它把十三份合起來核對筆數和編號，沒有缺漏，也沒有多算。</p>
+<figure class="shot"><img src="files/day23/summary.webp" width="900" height="562" loading="lazy" alt="讀完的摘要"><figcaption>讀完以後的摘要。右邊是它寫的改善報告。</figcaption></figure>
+
+<h2>C｜它找到了什麼</h2>
+<p>負評一共 1,235 則。大部分不是老問題，而是今年才冒出來的四件事，每一件都有明確的起始日期：</p>
+<ul>
+  <li><b>芋圓變硬</b>：180 則。前兩年加起來只有 7 則，2026 年 6 月 3 日起每個月二、三十則，三家店都有。</li>
+  <li><b>外送灑出來</b>：121 則，3 月 4 日起出現，大部分在 foodpanda。</li>
+  <li><b>公館店結帳出錯</b>：8 月 5 日起，客人常說找錯錢、點錯餐，也抱怨新的點餐機難用，只有公館店。</li>
+  <li><b>板橋店太熱</b>：兩年都是 6 月到 9 月，客人說冷氣不冷。</li>
+</ul>
+<figure class="shot"><img src="files/day23/heatmap.webp" width="1000" height="562" loading="lazy" alt="熱度圖"><figcaption>圖表網頁裡的熱度圖：每一列是一種抱怨，每一格是一個月，顏色越深代表那個月越多。點格子就列出那個月的客人原話。</figcaption></figure>
+<p>它也找出可疑的評論。永康店在 9 月 14 日到 20 日這一週冒出 23 則一星，每個帳號都只寫過這一則，內容只有「很難吃，不推」這類沒有細節的句子。它算過，這 23 則把永康店九月的 Google 平均從 3.89 星拉到 3.24 星。</p>
+<figure class="shot"><img src="files/day23/suspect.webp" width="1000" height="562" loading="lazy" alt="可疑評論"><figcaption>點「看這 23 則原文」，每一則的日期、內容和評論者都列出來。</figcaption></figure>
+<p>改善報告把該先查的事排好了順序，例如比對 3 月 4 日前後 foodpanda 的杯蓋和出餐、查 6 月初芋圓有沒有換供應商或配方。報告最後也寫清楚：評論查不出原因，這些都要到店裡確認。</p>
+
+<h2>今天的作業</h2>
+<h3>把客人的回饋收進同一個資料夾</h3><p>評論、外送平台、LINE 客服紀錄都可以，檔案格式不用一樣。</p>
+<h3>貼上今天這段話</h3><p>記得寫「每一則都要真的讀過，不要用關鍵字判斷」。資料多的話，請它拆成幾份派子代理。</p>
+<h3>打開它做的圖表</h3><p>點進去看客人的原話。原因要自己去店裡查。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://code.claude.com/docs/en/sub-agents">子代理（Claude Code 說明文件）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 12 月 6 日。午後豆花和所有評論都是示範用的假資料。畫面是 Claude 電腦版 Code 分頁實際操作的樣子，數字都取自它產出的報告。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+})();
+</script>
+</body></html>
