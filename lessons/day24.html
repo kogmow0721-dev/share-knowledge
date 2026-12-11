@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 24：AI 讀不到你店裡的資料？請 Claude Code 寫一個 MCP 伺服器，直接問它明天要叫哪些貨｜知識共享</title>
+<meta name="description" content="請 Claude Code 寫一個 MCP 伺服器，把豆花店的庫存資料庫接上 Claude。接好以後直接問它明天要叫哪些貨，它自己查了九次庫存，列出要打給哪家廠商、每樣叫多少、幾號會到；貨到了跟它說一聲，它直接記進資料庫。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prompt{position:relative;margin:14px 0;padding:14px 18px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.prompt::before{content:"你可以這樣說";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.prompt.pre{white-space:pre-line}
+.prompt button{font:inherit;font-size:12px;line-height:1.7;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;position:absolute;top:10px;right:10px}
+.prompt button:hover{border-color:var(--accent);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.three div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;margin-bottom:2px}
+.three span{color:var(--muted);font-size:14px}
+.shot{margin:18px 0 22px;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 32px rgba(0,0,0,.16);background:#fff}
+.shot.small img{max-width:420px;margin:0 auto}
+.shot figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+table.tools{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15px}
+table.tools th,table.tools td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tools code{font-size:14px}
+</style></head><body><div class="wrap lesson">
+<header><a class="logo" href="../" style="color:inherit;text-decoration:none"><picture><source srcset="../mark-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../mark.svg" alt=""></picture>知識共享 ShareKnowledge</a></header>
+<div class="crumb"><a href="../">首頁</a> / 課程</div>
+<span class="tag">Day 24</span>
+<h1>AI 讀不到你店裡的資料？請 Claude Code 寫一個 MCP 伺服器，直接問它明天要叫哪些貨</h1>
+<p class="lead">你問 AI「芋圓剩幾包」，它答不出來，因為它讀不到你店裡的庫存。這一課請 Claude Code 寫一個 MCP 伺服器，把午後豆花（虛構）的庫存資料庫接上 Claude。接好以後直接問它明天要叫哪些貨，它會自己去查，列出要打給哪家廠商、每樣叫多少、幾號會到。貨送到了，跟它說一聲，它就把進貨記進資料庫。</p>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gSmrRn6D3RY?list=PLaAuH9dstA6Q" title="AI 讀不到你店裡的資料？請 Claude Code 寫一個 MCP 伺服器，直接問它明天要叫哪些貨" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p class="src">看不到影片？<a href="https://www.youtube.com/watch?v=gSmrRn6D3RY&amp;list=PLaAuH9dstA6Q">到 YouTube 觀看</a>。三十秒精華在 <a href="https://www.youtube.com/playlist?list=PLLv0kZ0Yf5bI">AI 實戰短片播放清單</a>。</p>
+
+<div class="three">
+  <div><b>你需要</b><span>Claude Code（電腦版 App 的 Code 分頁，要付費方案，見 <a href="day04.html">Day 4</a>）、一個放資料庫的資料夾。不需要 API 金鑰。</span></div>
+  <div><b>練習檔</b><span><a href="files/day24/午後豆花_庫存.zip" download>午後豆花_庫存.zip</a>（虛構資料，一個 SQLite 資料庫：18 樣食材、90 天的用量、進貨紀錄、5 家廠商）</span></div>
+  <div><b>先講清楚</b><span>它只看得到資料庫裡有的東西。保存期限、冰箱放不放得下，它查不到，下單前要自己看一下。</span></div>
+</div>
+
+<h2>先認識兩個詞</h2>
+<p><b>MCP</b>：Model Context Protocol 的縮寫，中文可以叫「模型上下文協定」。它是一套公開的規格，規定 AI 程式要怎麼接上外部的工具和資料。Claude、ChatGPT 這些 AI 本身讀不到你電腦裡的資料庫，中間要有一支程式幫忙。</p>
+<p><b>MCP 伺服器</b>：就是中間那支程式。它一邊連到 Claude，一邊連到你的資料庫，裡面放了幾個<b>工具</b>（tool）。每個工具有名字、說明和參數，Claude 看了說明，自己決定什麼時候用哪一個。名字裡雖然有「伺服器」，它其實只是在你自己電腦上跑的一支小程式，不用另外租主機。</p>
+<p>Claude Code 要怎麼啟動這支程式，寫在資料夾裡一個叫 <code>.mcp.json</code> 的設定檔。這個檔案也交給 Claude Code 寫。</p>
+
+<h2>A｜準備資料</h2>
+<p>下載上面的練習檔，解壓縮以後會得到「午後豆花」資料夾，裡面的「庫存/庫存.db」就是收銀機每天匯進來的庫存資料。這是一個 SQLite 資料庫，有四張表：廠商、食材、每日用量、進貨。</p>
+<p>你自己的店如果有收銀機或進銷存系統，可以先問廠商能不能匯出成資料庫或 CSV 檔。</p>
+
+<h2>B｜一段話請它寫</h2>
+<p>在 Claude 電腦版的 Code 分頁選好「午後豆花」這個資料夾，貼上這段：</p>
+<div class="prompt pre">這個資料夾的「庫存/庫存.db」是店裡收銀機每天匯進來的庫存資料（SQLite）。請幫我做一個 MCP 伺服器，讓之後的 Claude 對話可以直接查。要有四個工具：
+1. 查某樣食材的庫存
+2. 列出快用完的食材：用最近 7 天的平均用量算還能撐幾天，也把廠商送貨要幾天算進去
+3. 查某樣食材最近幾天的用量
+4. 記一筆進貨（會加庫存）
+查詢的工具只能讀，不能改資料。用 Python 寫，做好以後用 .mcp.json 接到這個資料夾，再告訴我怎麼確認它有接上。<button>複製</button></div>
+<figure class="shot"><img src="files/day24/ask.webp" width="1000" height="282" loading="lazy" alt="貼上要求"><figcaption>實際畫面（2026 年 12 月 7 日，Claude 電腦版 Code 分頁、Sonnet 5.5）。最要緊的是「查詢的工具只能讀，不能改資料」這一句。</figcaption></figure>
+<p>它先看資料庫裡有哪些表、每張表有哪些欄位，再把伺服器寫出來。寫完以後，它拿資料庫的副本把四個工具都試過一遍，正式的資料庫沒有動到。做好的工具是這四個：</p>
+<table class="tools">
+<tr><th>工具名稱</th><th>做什麼</th><th>會不會改資料</th></tr>
+<tr><td><code>get_stock</code></td><td>查某樣食材的庫存</td><td>只讀</td></tr>
+<tr><td><code>list_low_stock</code></td><td>列出快用完的食材</td><td>只讀</td></tr>
+<tr><td><code>get_usage</code></td><td>查某樣食材最近幾天的用量</td><td>只讀</td></tr>
+<tr><td><code>record_purchase</code></td><td>記一筆進貨，加到庫存裡</td><td>會寫入</td></tr>
+</table>
+<p>工具的名字它用英文取。API 不接受中文的工具名稱，用中文會出錯。</p>
+<p>它也提醒了一件事：資料夾裡看不到收銀機的匯入程式。如果收銀機每天把整個資料庫蓋掉，用工具記的進貨隔天就不見了；如果收銀機自己也記進貨，同一批貨會加兩次。這一點要先跟收銀機的廠商問清楚，弄清楚之前只用三個查詢工具就好。</p>
+<figure class="shot"><img src="files/day24/warn.webp" width="1000" height="538" loading="lazy" alt="它提醒資料庫可能被蓋掉"><figcaption>它寫了兩個檔案：伺服器本身 inventory_mcp.py，還有設定檔 .mcp.json。下面是它問的問題，示範時選「不會，照現在這樣」。</figcaption></figure>
+
+<h2>C｜接上 Claude</h2>
+<p>設定檔寫好以後，右邊面板的「連接器」那一區會出現「設定已變更」。按旁邊的「重新載入」。</p>
+<figure class="shot small"><img src="files/day24/reload.webp" width="640" height="140" loading="lazy" alt="設定已變更，按重新載入"><figcaption>右邊面板的「連接器」。</figcaption></figure>
+<p>這時會打開「MCP 伺服器」的清單。按左下角的「重新載入伺服器」，等 inventory 這一列的狀態打了勾，就是接上了。</p>
+<figure class="shot"><img src="files/day24/dialog.webp" width="1000" height="609" loading="lazy" alt="MCP 伺服器清單"><figcaption>inventory 的類型寫著「專案」，代表這個設定只在午後豆花這個資料夾有效。其他列是我們自己的連接器，已經遮掉。</figcaption></figure>
+
+<h2>D｜直接問它</h2>
+<p>開一個新的工作階段（資料夾一樣選午後豆花），問它：</p>
+<div class="prompt">明天要跟廠商叫哪些貨？每樣大概叫多少？請用 inventory 的工具查。<button>複製</button></div>
+<p>它先用 <code>list_low_stock</code> 找出快用完的食材，再一樣一樣用 <code>get_usage</code> 查最近的用量，一共用了九次工具。</p>
+<figure class="shot"><img src="files/day24/tools.webp" width="1000" height="705" loading="lazy" alt="它用了九次工具"><figcaption>點開「已使用 inventory 9 次」，可以看到每一次查了什麼。</figcaption></figure>
+<p>最後它整理成一張叫貨單，廠商電話、現在剩多少、建議叫多少、今天叫幾號會到，都列在同一張表裡。老薑只剩 1.5 公斤，不夠週二用一整天，它建議今天就打給豐年雜糧行，叫 16 公斤。</p>
+<figure class="shot"><img src="files/day24/order.webp" width="1000" height="656" loading="lazy" alt="叫貨單"><figcaption>它也寫了算法：最近一週的用量，加上安全庫存，再扣掉到貨時預計還剩的量。</figcaption></figure>
+<p>貨送到以後，跟它說一聲：</p>
+<div class="prompt">阿嬤手工圓仔剛剛送來芋圓 30 包，一共 2,850 元，幫我記進貨。記完再告訴我芋圓現在剩幾包。<button>複製</button></div>
+<p>它用 <code>record_purchase</code> 把這筆進貨寫進資料庫，芋圓從 9 包變成 39 包。它也說明，剛才建議的 82 包是這批貨進來以前算的，現在只要再叫 43 包左右。</p>
+<figure class="shot"><img src="files/day24/purchase.webp" width="1000" height="352" loading="lazy" alt="記進貨"><figcaption>記進貨用的是唯一一個會寫入的工具。</figcaption></figure>
+
+<h2>今天的作業</h2>
+<h3>把店裡的資料放進一個資料夾</h3><p>收銀機、進銷存系統匯出來的資料庫或 CSV 都可以。先用練習檔試一次也行。</p>
+<h3>請它寫一個 MCP 伺服器</h3><p>說清楚要哪幾個工具，並且寫上「查詢的工具只能讀，不能改資料」。</p>
+<h3>開新的工作階段直接問</h3><p>問你每天最常要查的那件事，例如明天要叫哪些貨。保存期限和冰箱空間，下單前自己再看一下。</p>
+
+<h2>官方來源</h2>
+<ul class="src">
+  <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol（MCP 官方網站）</a></li>
+  <li><a href="https://code.claude.com/docs/en/mcp">在 Claude Code 連接 MCP 伺服器（Claude Code 說明文件）</a></li>
+</ul>
+<p class="src">資料查證日期：2026 年 12 月 7 日。午後豆花和庫存資料庫都是示範用的假資料。畫面是 Claude 電腦版 Code 分頁實際操作的樣子，數字都取自它的回覆。</p>
+
+<footer><a href="../">首頁</a><a href="../privacy.html">隱私權政策</a><span>© 2026 知識共享</span></footer>
+</div>
+<script>
+(function(){
+  function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){});}
+  document.querySelectorAll('.prompt button').forEach(function(b){b.onclick=function(){cp(b.parentNode.firstChild.textContent.trim(),b)}});
+})();
+</script>
+</body></html>
